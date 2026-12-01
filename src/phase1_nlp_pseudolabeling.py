@@ -18,9 +18,9 @@ TARGETS = [
 MODEL_ID = "meta-llama/Meta-Llama-3-8B-Instruct"
 
 
-# ============================================================
+
 # PROMPT & RESPONSE PARSING
-# ============================================================
+
 
 def build_prompt(report_text: str) -> str:
     return f"""You are an expert musculoskeletal radiologist performing a STRICT information-extraction task from a knee MRI report.
@@ -61,9 +61,8 @@ def parse_response(response: str):
         return {col: pd.NA for col in TARGETS}, False, "json_decode_error"
 
 
-# ============================================================
 # MODEL LOADING & SAFE BATCHED GENERATION
-# ============================================================
+
 
 def load_quantized_model(model_id: str = MODEL_ID):
     bnb_config = BitsAndBytesConfig(
@@ -153,9 +152,7 @@ def run_batched_extraction(df, model, tokenizer, batch_size=2, desc="Extracting"
     return all_preds, all_statuses
 
 
-# ============================================================
 # MAIN ENTRYPOINT
-# ============================================================
 
 def main():
     parser = argparse.ArgumentParser(description="Phase 1: 4-bit Llama-3-8B Weak Supervision")
