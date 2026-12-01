@@ -1,0 +1,21 @@
+﻿# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Competition data & large artifacts
+data/raw/
+data/processed/
+*.dcm
+*.npy
+*.npz
+*.zip
+*.csv
+
+# Large model checkpoints (keep small YOLO weights explicitly)
+*.pth
+*.pt
+!weights/yolo_knee_best.pt

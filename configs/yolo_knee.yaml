@@ -1,0 +1,6 @@
+﻿path: ../data/knee_yolo_data
+train: images/train
+val: images/train
+
+nc: 1
+names: ['joint']
