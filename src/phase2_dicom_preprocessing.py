@@ -17,9 +17,8 @@ TARGET_CROP_MM = 150.0
 CONTEXT_SCALE = 1.15
 
 
-# ============================================================
+ 
 # LATERALITY & ANATOMICAL LOCALIZATION
-# ============================================================
 
 def normalize_laterality(image: np.ndarray, dcm) -> np.ndarray:
     laterality = getattr(dcm, "ImageLaterality", getattr(dcm, "Laterality", None))
@@ -81,9 +80,7 @@ def crop_localized_knee(image: np.ndarray, dcm, center, target_mm=TARGET_CROP_MM
     return cropped if cropped.size > 0 else image
 
 
-# ============================================================
 # 3D DICOM SORTING & BEST-SERIES SELECTION
-# ============================================================
 
 def get_sorted_dicom_paths(series_folder: str) -> list:
     files = [os.path.join(series_folder, f) for f in os.listdir(series_folder) if f.lower().endswith(".dcm")]
