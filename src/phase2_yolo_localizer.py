@@ -8,9 +8,7 @@ import pydicom
 from ultralytics import YOLO
 
 
-# ============================================================
 # EXTRACT MIDDLE SLICES FOR ANNOTATION
-# ============================================================
 
 def extract_middle_slices(data_dir: str, out_dir: str, sample_size: int = 200):
     os.makedirs(out_dir, exist_ok=True)
@@ -43,9 +41,7 @@ def extract_middle_slices(data_dir: str, out_dir: str, sample_size: int = 200):
     print(f"Saved {saved} middle slices to {out_dir}")
 
 
-# ============================================================
 # PREPARE DATASET & TRAIN YOLOV8N
-# ============================================================
 
 def prepare_and_train(image_dir: str, labels_dir: str, work_dir: str, epochs: int = 40):
     base_dir = os.path.join(work_dir, "knee_yolo_data")
