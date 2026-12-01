@@ -5,9 +5,7 @@ from src.phase1_nlp_pseudolabeling import TARGETS, parse_response
 from src.phase2_dicom_preprocessing import crop_localized_knee, normalize_laterality
 
 
-# ============================================================
 # PHASE 1: JSON PARSER TESTS
-# ============================================================
 
 def test_parse_response_valid_json():
     payload = "<thinking>ACL intact.</thinking>{" + ", ".join(f'"{t}": 0' for t in TARGETS) + "}"
@@ -31,9 +29,7 @@ def test_parse_response_handles_missing_brackets():
     assert pd.isna(result["ACL"])
 
 
-# ============================================================
 # PHASE 2: DICOM GEOMETRY TESTS
-# ============================================================
 
 def test_normalize_laterality_flips_left_only():
     img = np.array([[1, 2], [3, 4]], dtype=np.float32)
