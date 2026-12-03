@@ -72,3 +72,9 @@ python src/phase2_yolo_localizer.py --data-dir /path/to/rsna --labels-dir data/y
 # 4. Phase 2B: Parallelized 2.5D DICOM preprocessing -> (15, 3, 256, 256) float16 .npy tensors
 python src/phase2_dicom_preprocessing.py --data-dir /path/to/rsna --labels-glob "data/labels/*.csv" --part 1
 ```
+## Limitations & What I'd Do Differently
+
+- **Small validation gate (`n=58`):** Filtering pseudo-labels on 58 class-imbalanced studies is a coarse sanity check, not a statistically tight benchmark. With more annotation budget, I would use stratified K-fold validation and gate on **F1-score / Cohen's Kappa** instead of raw accuracy to better handle rare abnormalities.
+- **No held-out validation split for YOLOv8n:** The `0.960 mAP50` localizer metric was measured on the training split of 96 annotated slices to unblock downstream preprocessing quickly. In production, I would enforce a strict study-level train/val split (e.g., 80/20) to verify generalization across scanners and planes.
+- **Hard binary pseudo-labels vs. confidence calibration:** Extracting strict `0/1` labels discards uncertainty on ambiguous radiology phrasing (e.g., *"possible mild tear"*). Next iteration would extract a `0 / 1 / uncertain` schema or log-probability confidence scores to weight the downstream loss function.
+- **Single-model extraction bias:** Relying solely on 4-bit `Llama-3-8B-Instruct` introduces single-model hallucinations. Running a second lightweight model (e.g., `Qwen2.5-7B-Instruct`) and flagging disagreements for review would further reduce label noise.
