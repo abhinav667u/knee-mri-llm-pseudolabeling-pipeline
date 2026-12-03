@@ -1,4 +1,5 @@
 ﻿# Knee MRI — Multilingual LLM Pseudo-Labeling & 2.5D DICOM Pipeline
+![CI](https://github.com/abhinav667u/knee-mri-llm-pseudolabeling-pipeline/actions/workflows/ci.yml/badge.svg)
 
 An end-to-end medical data engineering pipeline built for the RSNA Knee Abnormality Detection dataset. It converts 4,349 unlabeled English/Spanish radiology reports into gated binary pseudo-labels and standardizes 24,371 raw 3D DICOM series into 13,221 training-ready `(15, 3, 256, 256)` `float16` 2.5D tensors.
 
