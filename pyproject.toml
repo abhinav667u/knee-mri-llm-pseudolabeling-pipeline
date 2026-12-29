@@ -1,0 +1,20 @@
+[project]
+name = "knee-mri-llm-pseudolabeling-pipeline"
+version = "0.2.0"
+description = "Multimodal RSNA Knee MRI weak-supervision (4-bit Llama-3-8B) and 2.5D DICOM preprocessing pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
