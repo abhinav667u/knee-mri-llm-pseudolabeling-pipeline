@@ -1,19 +1,25 @@
-﻿# Python & Jupyter
+# Python & tooling
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
 .venv/
 venv/
 .env
 
-# Competition data & large artifacts
+# Competition data & generated pipeline outputs
 data/raw/
 data/processed/
+processed_output/
+work_yolo/
 *.dcm
 *.npy
 *.npz
 *.zip
 *.csv
+*.metrics.json
 
 # Large model checkpoints (keep small YOLO weights explicitly)
 *.pth
